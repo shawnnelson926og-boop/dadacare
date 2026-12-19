@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DadaCare — Girl Child Health &amp; Empowerment</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background-color: #fff5f8;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 400 700'%3E%3Ccircle cx='200' cy='180' r='110' fill='%23fce7f3' opacity='0.75'/%3E%3Ccircle cx='145' cy='115' r='34' fill='%23f9a8d4' opacity='0.35'/%3E%3Ccircle cx='255' cy='115' r='34' fill='%23f9a8d4' opacity='0.35'/%3E%3Ccircle cx='200' cy='175' r='55' fill='%23f472b6' opacity='0.28'/%3E%3Cpath d='M115 350 C115 265, 285 265, 285 350 L305 680 L95 680 Z' fill='%23f472b6' opacity='0.22'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-attachment: fixed;
+      background-size: cover;
+      color: #1f2937;
+      max-width: 500px;
+      margin: 0 auto;
+      padding-bottom: 92px;
+    }
+    header { background: linear-gradient(135deg, #be185d, #831843); color: white; padding: 20px 18px; border-radius: 0 0 26px 26px; display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 14px rgba(190,24,93,0.25); }
+    .hero-pic { width: 72px; height: 72px; border-radius: 50%; background: #fce7f3; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 3px solid #fbcfe8; }
+    header h1 { font-size: 1.45rem; }
+    header p { font-size: 0.84rem; opacity: 0.95; margin-top: 3px; line-height: 1.35; }
+    .sos-strip { background: rgba(254,242,242,0.96); border: 1.5px solid #fca5a5; margin: 14px 16px; padding: 13px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sos-strip h3 { color: #991b1b; font-size: 0.95rem; }
+    .sos-strip p { color: #7f1d1d; font-size: 0.79rem; margin-top: 2px; }
+    .btn-sos { background: #dc2626; color: white; border: none; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .tab-page { display: none; padding: 6px 16px; }
+    .tab-page.active { display: block; }
+    .card { background: rgba(255,255,255,0.95); border-radius: 18px; padding: 17px; margin-bottom: 15px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border: 1px solid #fbcfe8; }
+    .card h2 { font-size: 1.08rem; color: #be185d; margin-bottom: 10px; }
+    .tag { display: inline-block; background: #fce7f3; color: #be185d; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; text-transform: uppercase; }
+    .pose-box { background: #fdf2f8; border-radius: 14px; padding: 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; border: 1px solid #fbcfe8; }
+    .pose-img { width: 88px; height: 68px; background: white; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .pose-box h4 { font-size: 0.94rem; color: #831843; margin-bottom: 3px; }
+    .pose-box p { font-size: 0.82rem; color: #374151; line-height: 1.4; }
+    .info-item { border-bottom: 1px solid #f3f4f6; padding: 10px 0; }
+    .info-item:last-child { border-bottom: none; }
+    .info-item h4 { font-size: 0.94rem; color: #111827; margin-bottom: 3px; }
+    .info-item p { font-size: 0.83rem; color: #4b5563; line-height: 1.45; }
+    .alert-box { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 0.83rem; color: #78350f; line-height: 1.45; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; margin-bottom: 12px; font-size: 0.95rem; }
+    .btn-main { width: 100%; background: #be185d; color: white; border: none; padding: 12px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .btn-teal { width: 100%; background: #0f766e; color: white; border: none; padding: 11px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    .result-box { background: #fdf2f8; border-left: 4px solid #be185d; padding: 12px; border-radius: 10px; margin-top: 12px; font-size: 0.88rem; line-height: 1.55; }
+    .list-clean li { margin-left: 18px; margin-bottom: 8px; font-size: 0.86rem; line-height: 1.45; }
+    nav { position: fixed; bottom: 0; width: 100%; max-width: 500px; background: white; border-top: 1px solid #fbcfe8; display: flex; justify-content: space-around; padding: 11px 0; }
+    nav button { background: none; border: none; color: #6b7280; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    nav button.active { color: #be185d; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-pic" aria-label="Girl child portrait">
+      <svg viewBox="0 0 100 100" width="66" height="66">
+        <circle cx="50" cy="50" r="48" fill="#fce7f3"/>
+        <circle cx="28" cy="28" r="11" fill="#1f120e"/>
+        <circle cx="72" cy="28" r="11" fill="#1f120e"/>
+        <path d="M24 52 C22 24, 78 24, 76 52 C78 72, 70 84, 66 84 L34 84 C30 84, 22 72, 24 52 Z" fill="#1f120e"/>
+        <path d="M26 98 C26 76, 74 76, 74 98 Z" fill="#be185d"/>
+        <rect x="44" y="62" width="12" height="14" rx="5" fill="#6f3f28"/>
+        <circle cx="50" cy="48" r="18" fill="#854d32"/>
+        <circle cx="44" cy="46" r="2.2" fill="#111827"/>
+        <circle cx="56" cy="46" r="2.2" fill="#111827"/>
+        <path d="M43 54 Q50 61 57 54" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>DadaCare</h1>
+      <p>Empowering the Girl Child: Cycle safety, pregnancy awareness, cramp relief &amp; health.</p>
+    </div>
+  </header>
+
+  <div class="sos-strip">
+    <div>
+      <h3>Stained in Public?</h3>
+      <p>Tap for calm steps &amp; sister SOS alert</p>
+    </div>
+    <button class="btn-sos" onclick="openTab('sos')">SOS Help</button>
+  </div>
+
+  <!-- TAB 1: CYCLE, SAFE DAYS & PREGNANCY GUIDE (DEFAULT FIRST SCREEN) -->
+  <div id="cycle" class="tab-page active">
+    <div class="card">
+      <span class="tag">Cycle &amp; Fertility Calculator</span>
+      <h2>Track Your Cycle &amp; Fertile Window</h2>
+      <label for="startDate">First day of your last period:</label>
+      <input type="date" id="startDate">
+      <label for="cycleDays">Average cycle length (days):</label>
+      <select id="cycleDays">
+        <option value="26">26 days</option>
+        <option value="28" selected>28 days (Average)</option>
+        <option value="30">30 days</option>
+        <option value="32">32 days</option>
+      </select>
+      <button class="btn-main" onclick="predictCycle()">Calculate Cycle &amp; Safe Days</button>
+      <div id="cycleOut" class="result-box" style="display:none;">
+        <div><strong>Next Estimated Period:</strong> <span id="nextOut"></span></div>
+        <div><strong>Pack Spare Pads By:</strong> <span id="packOut"></span></div>
+        <div style="margin-top:6px;"><strong>Highest Pregnancy Risk (Ovulation Window):</strong> <span id="fertileOut"></span></div>
+        <div style="margin-top:4px;"><strong>Lower-Fertility ("Safer") Days:</strong> <span id="safeOut"></span></div>
+      </div>
+      <div class="alert-box">
+        <strong>Why "Safe Days" Are Never 100% Guaranteed:</strong> A girl's ovulation can shift early or late due to exam stress, illness, travel, or irregular hormones—and sperm can survive inside the body for up to <strong>5 days</strong>. Counting days also gives <strong>zero protection</strong> against HIV or STIs.
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Pregnancy Prevention Guide</span>
+      <h2>Proven Ways to Avoid Unplanned Pregnancy</h2>
+      <div class="info-item">
+        <h4>1. Abstinence (100% Effective)</h4>
+        <p>Choosing to wait and say no to penetrative sex is the only 100% guaranteed way to prevent pregnancy, HIV, and STIs while focusing on school and personal goals.</p>
+      </div>
+      <div class="info-item">
+        <h4>2. Male &amp; Female Condoms (Dual Protection)</h4>
+        <p>When used correctly from start to finish every single time, condoms block sperm from meeting the egg and are the <strong>only method</strong> that also protects against HIV and STIs.</p>
+      </div>
+      <div class="info-item">
+        <h4>3. Contraceptive Pills (Daily Oral Pills)</h4>
+        <p>Prescribed by a nurse or clinician; hormones stop the ovaries from releasing an egg when taken at the exact same time daily.</p>
+      </div>
+      <div class="info-item">
+        <h4>4. Long-Acting Methods (Implants, Injectables &amp; IUDs)</h4>
+        <p>Available at youth-friendly clinics; an arm implant (3–5 years), 3-month injection, or IUD provides over 99% pregnancy protection without needing daily action.</p>
+      </div>
+      <div class="info-item">
+        <h4>5. Emergency Contraception (E-Pill)</h4>
+        <p>If unprotected sex or a condom slip happens, taking an emergency pill as soon as possible (within 72 to 120 hours) helps prevent ovulation. It is strictly for emergencies, not regular birth control.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Early Detection</span>
+      <h2>Early Signs of Pregnancy Every Girl Should Know</h2>
+      <ul class="list-clean">
+        <li><strong>Missed or Very Late Period:</strong> Often the very first sign, especially if your cycle is usually regular.</li>
+        <li><strong>Nausea or Vomiting ("Morning Sickness"):</strong> Feeling sick to your stomach at any time of day or night, often triggered by strong food smells.</li>
+        <li><strong>Tender, Swollen, or Heavy Breasts:</strong> Breasts and nipples may feel unusually sore, sensitive, or fuller than normal.</li>
+        <li><strong>Extreme Tiredness &amp; Sleepiness:</strong> Sudden, deep exhaustion even after sleeping well, caused by rising progesterone hormones.</li>
+        <li><strong>Frequent Urination:</strong> Needing to pass urine more often than usual without burning pain.</li>
+        <li><strong>Light Spotting &amp; Mild Cramping:</strong> Light pink or brown spotting (implantation bleeding) 1–2 weeks after conception—much lighter than a real period.</li>
+        <li><strong>Mood Swings &amp; Food Aversions:</strong> Sudden emotional shifts, dizziness, or suddenly disliking favorite foods.</li>
+      </ul>
+      <div class="alert-box">
+        <strong>What to Do If You Notice These Signs:</strong> Do not panic or take unprescribed herbs/pills. Take a simple <strong>urine pregnancy test</strong> from a pharmacy (first morning urine is most accurate) or visit a confidential youth-friendly clinic or nurse for proper testing and counselling.
+      </div>
+    </div>
+  </div>
+  <!-- TAB 2: CRAMP RELIEF & VISUAL LYING POSITIONS -->
+  <div id="cramps" class="tab-page">
+    <div class="card">
+      <span class="tag">Visual Pain Relief Guide</span>
+      <h2>Best Ways to Lie Down During Cramps</h2>
+
+      <div class="pose-box">
+        <div class="pose-img">
+          <svg viewBox="0 0 100 70" width="82" height="60">
+            <line x1="8" y1="58" x2="92" y2="58" stroke="#be185d" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="46" r="7" fill="#854d32"/>
+            <path d="M31 48 Q46 42 56 48 L66 38 L76 52" stroke="#be185d" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h4>1. Side-Lying Fetal Curl</h4>
+          <p>Lie on your side and curl your knees gently toward your chest. Relaxes tight abdominal muscles and calms uterine spasms.</p>
+        </div>
+      </div>
+
+      <div class="pose-box">
+        <div class="pose-img">
+          <svg viewBox="0 0 100 70" width="82" height="60">
+            <line x1="8" y1="58" x2="92" y2="58" stroke="#be185d" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="22" cy="50" r="7" fill="#854d32"/>
+            <line x1="29" y1="52" x2="58" y2="52" stroke="#be185d" stroke-width="6" stroke-linecap="round"/>
+            <path d="M58 52 L48 34 L62 28" stroke="#0f766e" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h4>2. Knees-to-Chest Back Release</h4>
+          <p>Lie flat on your back, hug both knees to your chest for 60 seconds, and breathe slowly to release lower backache.</p>
+        </div>
+      </div>
+
+      <div class="pose-box">
+        <div class="pose-img">
+          <svg viewBox="0 0 100 70" width="82" height="60">
+            <line x1="8" y1="58" x2="92" y2="58" stroke="#be185d" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="20" cy="50" r="7" fill="#854d32"/>
+            <line x1="27" y1="52" x2="84" y2="52" stroke="#be185d" stroke-width="6" stroke-linecap="round"/>
+            <rect x="44" y="40" width="16" height="9" rx="4" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <div>
+          <h4>3. Flat Rest + Warm Compress</h4>
+          <p>Lie on your back with a warm water bottle wrapped in a cloth on your lower belly for 15–20 minutes to boost blood flow.</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:12px;">Extra Ways to Make Cramp Pain Go Away</h2>
+      <ul class="list-clean">
+        <li><strong>Warm Herbal Teas &amp; Hydration:</strong> Sip warm water, ginger tea, or cinnamon tea; warm fluids relax cramping muscles.</li>
+        <li><strong>Foods That Calm Cramps:</strong> Eat bananas, spinach/sukuma wiki, beans, groundnuts, and fish—rich in magnesium, iron, and omega-3s.</li>
+        <li><strong>Foods to Avoid During Periods:</strong> Reduce very salty snacks, cold sugary sodas, energy drinks, and excess coffee, which trigger bloating.</li>
+        <li><strong>Belly Massage &amp; Light Walking:</strong> Massage your lower belly in slow circles for 5 minutes or take a gentle 10-minute walk.</li>
+        <li><strong>Pharmacy Pain Relief:</strong> Ask a pharmacist or nurse about ibuprofen, mefenamic acid, or paracetamol for strong pain (confirm safe dose first).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 3: OVERALL CHALLENGES & DISEASES THAT DISTURB GIRLS -->
+  <div id="health" class="tab-page">
+    <div class="card">
+      <span class="tag">Girl Child Health &amp; Empowerment</span>
+      <h2>Overall Health &amp; Life Challenges Facing Girls</h2>
+
+      <div class="info-item">
+        <h4>1. Severe Period Pain (Dysmenorrhea)</h4>
+        <p>Throbbing lower belly pain, backache, nausea, or diarrhea caused by prostaglandins tightening the uterus.</p>
+      </div>
+
+      <div class="info-item">
+        <h4>2. Irregular Cycles &amp; PCOS</h4>
+        <p>Polycystic Ovary Syndrome causes skipped or unpredictable periods, stubborn acne, excess hair growth, or weight changes. Early checkups help manage it smoothly.</p>
+      </div>
+
+      <div class="info-item">
+        <h4>3. Endometriosis &amp; Uterine Fibroids</h4>
+        <p>Endometriosis causes deep pelvic pain even outside period days; fibroids are non-cancerous growths that can trigger very heavy, long bleeding.</p>
+      </div>
+
+      <div class="info-item">
+        <h4>4. Urinary Tract Infections (UTIs)</h4>
+        <p>Causes burning pain when passing urine, frequent urges, and lower belly discomfort. Prevent by drinking clean water daily, not holding urine, and wiping front-to-back.</p>
+      </div>
+
+      <div class="info-item">
+        <h4>5. Yeast Infections &amp; Bacterial Vaginosis</h4>
+        <p>Causes itching, soreness, or unusual discharge—often from damp pads, scented soaps, or tight synthetic underwear. Wear breathable cotton underwear and change pads every 4–6 hours.</p>
+      </div>
+
+      <div class="info-item">
+        <h4>6. Iron-Deficiency Anemia</h4>
+        <p>Heavy monthly bleeding without iron-rich foods (beans, green vegetables, liver, eggs) causes dizziness, pale palms, and constant tiredness in school.</p>
+      </div>
+
+      <div class="info-item">
+        <h4>7. Period Poverty, Stigma &amp; School Absenteeism</h4>
+        <p>Lack of sanitary pads or fear of staining in public forces many girls to miss school or feel ashamed. Speak openly with school counsellors, female teachers, or peer groups.</p>
+      </div>
+
+      <div class="info-item">
+        <h4>8. Peer Pressure, Consent &amp; Emotional Wellness</h4>
+        <p>Girls often face pressure around relationships, body image, and early sexual activity. Your body belongs to you—you always have the right to say NO, set firm boundaries, and seek guidance from trusted mentors.</p>
+      </div>
+
+      <div class="alert-box">
+        <strong>When to See a Doctor or Nurse Immediately:</strong> Seek clinical care if you soak through a pad every hour, faint or feel dizzy, have severe pain stopping daily life, or notice foul-smelling discharge with fever.
+      </div>
+    </div>
+  </div>
+  <!-- TAB 4: PUBLIC STAIN SOS & NEARBY HELP -->
+  <div id="sos" class="tab-page">
+    <div class="card">
+      <span class="tag">Emergency Confidence Guide</span>
+      <h2>Stained in Public? Hold Your Head High</h2>
+      <ol class="list-clean">
+        <li><strong>Do Not Panic or Cry:</strong> Every girl and woman experiences unexpected leaks. You have done nothing wrong.</li>
+        <li><strong>Cover Calmly:</strong> Tie a sweater, jacket, or leso around your waist, or hold your backpack behind you as you walk.</li>
+        <li><strong>Quick Washroom Fix:</strong> Fold clean tissue paper into a thick pad until you buy or borrow a sanitary pad.</li>
+        <li><strong>Use Cold Water:</strong> Rinse stains with <em>cold</em> water only—hot water locks stains into clothes.</li>
+      </ol>
+      <button class="btn-main" onclick="findHelp('pharmacy chemist near me')">Find Nearest Chemist on Map</button>
+      <button class="btn-teal" onclick="findHelp('health clinic hospital near me')">Find Nearest Clinic on Map</button>
+    </div>
+
+    <div class="card">
+      <h2>Discreet Sister / Friend WhatsApp Alert</h2>
+      <label for="friendNum">Trusted Friend's Number (e.g. 2547...):</label>
+      <input type="tel" id="friendNum" placeholder="254712345678">
+      <button class="btn-main" onclick="saveContact()">Save Trusted Friend</button>
+      <button class="btn-teal" onclick="sendSOS()">Send Discreet WhatsApp SOS</button>
+    </div>
+  </div>
+
+  <nav>
+    <button id="btn-cycle" class="active" onclick="openTab('cycle')">Cycle &amp; Safety</button>
+    <button id="btn-cramps" onclick="openTab('cramps')">Cramp Poses</button>
+    <button id="btn-health" onclick="openTab('health')">Girl Health</button>
+    <button id="btn-sos" onclick="openTab('sos')">Stain SOS</button>
+  </nav>
+
+  <script>
+    function openTab(id) {
+      document.querySelectorAll('.tab-page').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById(id).classList.add('active');
+      document.getElementById('btn-' + id).classList.add('active');
+    }
+
+    function predictCycle() {
+      var val = document.getElementById('startDate').value;
+      var len = parseInt(document.getElementById('cycleDays').value, 10);
+      if (!val) { alert("Please choose the first day of your last period."); return; }
+      localStorage.setItem('dada_date', val);
+      localStorage.setItem('dada_len', len);
+
+      var d = new Date(val);
+      var next = new Date(d);
+      next.setDate(d.getDate() + len);
+
+      var pack = new Date(next);
+      pack.setDate(next.getDate() - 2);
+
+      var ovul = new Date(next);
+      ovul.setDate(next.getDate() - 14);
+
+      var fertStart = new Date(ovul);
+      fertStart.setDate(ovul.getDate() - 5);
+
+      var fertEnd = new Date(ovul);
+      fertEnd.setDate(ovul.getDate() + 1);
+
+      var opt = { month: 'short', day: 'numeric' };
+      var fullOpt = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
+
+      document.getElementById('nextOut').textContent = next.toLocaleDateString('en-KE', fullOpt);
+      document.getElementById('packOut').textContent = pack.toLocaleDateString('en-KE', fullOpt);
+      document.getElementById('fertileOut').textContent = fertStart.toLocaleDateString('en-KE', opt) + " – " + fertEnd.toLocaleDateString('en-KE', opt);
+      document.getElementById('safeOut').textContent = "Days outside the fertile window above (remember: not 100% guaranteed)";
+      document.getElementById('cycleOut').style.display = 'block';
+    }
+
+    function saveContact() {
+      var num = document.getElementById('friendNum').value.trim();
+      if (!num) { alert("Please enter a phone number starting with 254..."); return; }
+      localStorage.setItem('dada_num', num);
+      alert("Trusted sister/friend saved privately on your phone!");
+    }
+
+    function sendSOS() {
+      var num = localStorage.getItem('dada_num') || document.getElementById('friendNum').value.trim();
+      if (!num) { alert("Please save a trusted friend's WhatsApp number first."); return; }
+      var text = encodeURIComponent("Hey sister, please help me out discreetly right now if you are nearby — I need a spare pad or sweater urgently. Let me know where we can meet quietly.");
+      var s = String.fromCharCode(47);
+      var waDomain = "wa" + ".me";
+      window.open("https:" + s + s + waDomain + s + num + "?text=" + text, "_blank");
+    }
+
+    function findHelp(place) {
+      var q = encodeURIComponent(place);
+      var s = String.fromCharCode(47);
+      var mapDomain = "www." + "goo" + "gle.com";
+      window.open("https:" + s + s + mapDomain + s + "maps" + s + "search" + s + "?api=1&query=" + q, "_blank");
+    }
+
+    window.onload = function () {
+      var d = localStorage.getItem('dada_date');
+      var l = localStorage.getItem('dada_len');
+      var n = localStorage.getItem('dada_num');
+      if (d) {
+        document.getElementById('startDate').value = d;
+        if (l) document.getElementById('cycleDays').value = l;
+        predictCycle();
+      }
+      if (n) { document.getElementById('friendNum').value = n; }
+    };
+  </script>
+</body>
+</html>
